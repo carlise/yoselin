@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios Legales - Abogada Joselin Navarro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500&display=swap');
+
+        :root {
+            --primary-bg: #4a0404;
+            /* Deep Burgundy */
+            --secondary-bg: #2c0202;
+            /* Darker Burgundy */
+            --gold: #d4af37;
+            /* Metallic Gold */
+            --gold-light: #f3cf55;
+            --text-light: #f5f5f5;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            /* Background Image: Law Office / Buffet de Abogados */
+            background:
+                linear-gradient(135deg, rgba(44, 2, 2, 0.9) 0%, rgba(20, 0, 0, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1589391886645-d51941baf7fb?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            /* Vertically center */
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            /* Reduced width for compactness */
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 0.8fr;
+            /* Left column wider */
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* Left Column: Title & Services */
+        .services-section {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        /* Right Column: Profile & Contact */
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            background: rgba(20, 20, 20, 0.7);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            animation: fadeInRight 0.8s ease-out;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Header Section */
+        header {
+            text-align: left;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 5px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            /* Compact title */
+            color: var(--gold);
+            margin: 0;
+            line-height: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 span {
+            display: block;
+            font-size: 2rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        /* Services List */
+        .services-list {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            margin: 0;
+        }
+
+        .service-item {
+            background: rgba(255, 255, 255, 0.05);
+            margin: 5px 0;
+            /* Tighter spacing */
+            padding: 10px 15px;
+            border-left: 3px solid var(--gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s ease, background 0.2s ease;
+            cursor: default;
+        }
+
+        .service-item:hover {
+            transform: translateX(5px);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .service-item i {
+            color: var(--gold);
+            margin-right: 12px;
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .service-text {
+            font-size: 1rem;
+            /* Compact text */
+            font-weight: 400;
+        }
+
+        /* Profile Styles */
+        .lawyer-title {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        .lawyer-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin: 0 0 15px 0;
+            line-height: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .contact-info {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25d366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            background-color: #20bd5a;
+        }
+
+        .contact-btn i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+
+        /* Gavel Decoration */
+        .gavel-icon {
+            font-size: 12rem;
+            color: rgba(212, 175, 55, 0.05);
+            position: fixed;
+            bottom: -30px;
+            right: -30px;
+            transform: rotate(-15deg);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 850px) {
+
+            body,
+            html {
+                display: block;
+                height: auto;
+                overflow-x: hidden;
+            }
+
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 20px;
+                max-width: 95%;
+            }
+
+            .services-section {
+                order: 1;
+            }
+
+            .profile-section {
+                order: 2;
+                align-items: center;
+                text-align: center;
+                margin-top: 10px;
+                padding: 20px;
+            }
+
+            header {
+                text-align: center;
+                width: 100%;
+                display: block;
+                margin-bottom: 20px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h1 span {
+                font-size: 1.8rem;
+            }
+
+            .service-item {
+                padding: 12px;
+            }
+
+            .lawyer-name {
+                font-size: 2.5rem;
+                text-align: center;
+            }
+
+            .contact-info {
+                text-align: center;
+            }
+
+            .gavel-icon {
+                font-size: 8rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <i class="fas fa-balance-scale gavel-icon"></i>
+
+    <div class="container">
+        <!-- Left Column: Services -->
+        <div class="services-section">
+            <header>
+                <h1>
+                    Servicios
+                    <span>Legales</span>
+                </h1>
+            </header>
+
+            <ul class="services-list">
+                <li class="service-item">
+                    <i class="fas fa-chevron-right"></i>
+                    <span class="service-text">Poderes</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <span class="service-text">Asesoría Legal</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-gavel"></i>
+                    <span class="service-text">Derecho Penal</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-handshake"></i>
+                    <span class="service-text">Derecho Civil</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span class="service-text">Derecho Mercantil</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-tractor"></i>
+                    <span class="service-text">Derecho Agrario</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-file-signature"></i>
+                    <span class="service-text">Declaración Sucesoral</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-building"></i>
+                    <span class="service-text">Constitución de Empresas</span>
+                </li>
+                <li class="service-item">
+                    <i class="fas fa-university"></i>
+                    <span class="service-text">Asistencia ante el Tribunal Penal, Civil y Agrario</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Column: Profile & Contact -->
+        <div class="profile-section">
+            <span class="lawyer-title">Abogada</span>
+            <div class="lawyer-name">Joselin<br>Navarro</div>
+
+            <div class="contact-info">
+                <a href="https://wa.me/584147257010" class="contact-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    (0414) 725-7010
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
